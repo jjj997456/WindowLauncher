@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Window Launcher</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;display:grid;grid-template:70px 1fr/220px 1fr;background:#15161d;color:#e8e9f0;font:15px "Segoe UI",sans-serif;overflow:hidden;user-select:none}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:0 20px;-webkit-app-region:drag;font-weight:700;font-size:18px}
+header div{margin-left:auto;-webkit-app-region:no-drag}
+button,select{font:inherit;color:inherit;background:#22232e;border:1px solid #30313e;border-radius:10px;padding:12px 16px;cursor:pointer}
+button:hover,select:hover{border-color:#4274f5}
+header button,nav button{background:none;border-color:transparent}
+.cube{width:34px;height:34px;flex:none;border-radius:5px;background:linear-gradient(#5aa63a 38%,#80552f 38%)}
+nav{display:flex;flex-direction:column;gap:6px;padding:14px;border-right:1px solid #2a2b36}
+nav button{text-align:left}
+nav button.on{background:#2b3f7c;box-shadow:inset 4px 0 #4274f5}
+nav footer{margin-top:auto;text-align:center;font-size:13px;color:#aaa}
+nav footer .cube{width:72px;height:72px;margin:0 auto 10px}
+main{overflow:auto}
+.page{display:none;padding:14px}
+.page.on{display:block}
+#home{padding:0}
+.hero{height:250px;padding:70px 40px;background:url(banner.png) center/cover,linear-gradient(#4b3566,#d9785a 55%,#2f5d34 56%,#1d3a24)}
+h1{font:bold 52px Consolas,monospace;text-shadow:3px 4px #222}
+.hero p{font-size:24px}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:12px;padding:0 14px 14px}
+.box{border:1px solid #2a2b36;border-radius:14px;padding:16px;margin-bottom:10px;background:#181922}
+h2{font-size:18px;margin-bottom:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row>*{flex:1}
+#play{background:#4274f5;font-size:20px;font-weight:700}
+#play:disabled{opacity:.5}
+.ver{display:flex;gap:12px;align-items:center;text-align:left;min-width:130px}
+.ver.on{border-color:#4274f5}
+.news{height:110px;border-radius:10px;margin-bottom:12px;background:linear-gradient(#7fb2ee 30%,#e98fc0 31% 70%,#4f8a3c 71%)}
+#status{color:#8fb0ff;min-height:22px;margin-top:10px}
+li{list-style:none;padding:8px 0}
+</style></head><body>
+<header><span class="cube"></span>Window Launcher<div>
+<button data-w="min">—</button><button data-w="max">☐</button><button data-w="close">✕</button></div></header>
+<nav>
+<button class="on" data-p="home">🏠 Главная</button>
+<button data-p="versions">🗄 Версии</button>
+<button data-p="mods">🧩 Моды</button>
+<button data-p="profiles">👤 Профили</button>
+<button data-p="settings">⚙ Настройки</button>
+<button data-p="about">ⓘ О лаунчере</button>
+<footer><div class="cube"></div>Window Launcher<br>v1.0.0</footer>
+</nav>
+<main>
+<section class="page on" id="home">
+<div class="hero"><h1>Window Launcher</h1><p>Твой лаунчер для Minecraft</p></div>
+<div class="cols"><div>
+<div class="box"><h2>⚡ Быстрый запуск</h2><div class="row">
+<select id="version"></select><button data-p="profiles" class="nick">Выбрать профиль</button><button id="play">▶ Играть</button></div>
+<div id="status"></div></div>
+<div class="box"><h2>📦 Рекомендуемые версии</h2><div class="row cards"></div></div>
+<div class="box"><h2>🧩 Ваши моды</h2><div class="row"><span id="count"></span><button data-p="mods">Управление модами →</button></div></div>
+</div><div>
+<div class="box"><h2>📢 Новости</h2><div class="news"></div><b>Window Launcher 1.0.0</b><p>Первая версия лаунчера.</p></div>
+<div class="box" id="net"></div>
+</div></div></section>
+<section class="page" id="versions"><div class="box"><h2>Версии</h2><div class="row cards"></div></div></section>
+<section class="page" id="mods"><div class="box"><h2>Моды выбранной версии</h2><button id="open">Открыть папку модов</button><ul id="list"></ul></div></section>
+<section class="page" id="profiles"><div class="box"><h2>Профиль</h2><p class="nick">Вход не выполнен</p><br><button id="login">Войти через Microsoft</button></div></section>
+<section class="page" id="settings"><div class="box"><h2>Настройки</h2>Память для игры <select id="ram"><option>2</option><option selected>4</option><option>6</option><option>8</option></select> ГБ</div></section>
+<section class="page" id="about"><div class="box"><h2>О лаунчере</h2><p>Window Launcher 1.0.0. Не является продуктом Mojang или Microsoft.</p></div></section>
+</main>
+<script src="renderer.js"></script>
+</body></html>
